@@ -1,0 +1,28 @@
+# Virtual environments & Node dependencies
+.venv/
+venv/
+ENV/
+frontend/node_modules/
+
+# Raw clinical datasets (PhysioNet MIMIC-IV Demo v2.2 - auto-downloaded via scripts)
+/data/
+*.csv.gz
+*.zip
+outputs/.mpl/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Model weights (large binary checkpoints; JSON metrics & figures are tracked)
+outputs/checkpoints/*.pt
+outputs/checkpoints/*.pkl
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

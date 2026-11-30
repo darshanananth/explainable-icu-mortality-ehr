@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+ * 1. Modern Web Guidance: dark-mode-toggle & brand-consistent-forms
+ *    Keep :root base as `light dark` and sync CSS cascade to <meta name="color-scheme">
+ * -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+  --brand-color: #2563eb;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --brand-color: #60a5fa;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --brand-color: #2563eb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --brand-color: #60a5fa;
+  }
+}
+
+body {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  accent-color: var(--brand-color);
+}
+
+/* Progressive enhancement fallback when native accent-color is unsupported */
+@supports not (accent-color: var(--brand-color)) {
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(
+      to right,
+      var(--brand-color, #2563eb) var(--progress, 50%),
+      #52525b var(--progress, 50%)
+    );
+    border-radius: 4px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--brand-color, #2563eb);
+    cursor: pointer;
+    margin-top: -4px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Modern Web Guidance: tabs
+ *    Underline driven strictly by [aria-selected="true"]::after border so
+ *    Forced Colors Mode preserves selection & tab dimensions never jump.
+ * -------------------------------------------------------------------------- */
+.mwg-tablist {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+}
+.mwg-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.mwg-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.mwg-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  border-block-end: 2px solid var(--brand-color);
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Modern Web Guidance: responsive-table & sortable-table
+ *    Container-query responsive stacked cards below 640px & th[aria-sort] icons
+ * -------------------------------------------------------------------------- */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.triage-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  --label-2: "Admission Date";
+  --label-3: "Profile";
+  --label-4: "Care Unit";
+  --label-5: "RETAIN Risk";
+  --label-6: "XGBoost";
+  --label-7: "Outcome";
+  --label-8: "Workflow";
+}
+
+.triage-table th:has(> button) {
+  padding: 0;
+}
+
+.triage-table th > button .sort-indicator {
+  opacity: 0.35;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.triage-table th[aria-sort="ascending"] > button .sort-indicator {
+  opacity: 1;
+  color: var(--brand-color);
+  transform: rotate(180deg);
+}
+
+.triage-table th[aria-sort="descending"] > button .sort-indicator {
+  opacity: 1;
+  color: var(--brand-color);
+  transform: rotate(0deg);
+}
+
+/* Visually hidden single status element for screen reader sort announcements */
+.sr-status {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+
+@container (width < 640px) {
+  .triage-table,
+  .triage-table thead,
+  .triage-table tbody,
+  .triage-table tr,
+  .triage-table th,
+  .triage-table td {
+    display: block;
+  }
+
+  .triage-table thead {
+    display: none;
+  }
+
+  .triage-table tbody tr {
+    margin-block-end: 0.85rem;
+    border: 1px solid rgba(113, 113, 122, 0.28);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .triage-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+
+  .triage-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .triage-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 500; opacity: 0.7; }
+  .triage-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 500; opacity: 0.7; }
+  .triage-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 500; opacity: 0.7; }
+  .triage-table td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 500; opacity: 0.7; }
+  .triage-table td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 500; opacity: 0.7; }
+  .triage-table td:nth-child(7)::before { content: var(--label-7) ": "; font-weight: 500; opacity: 0.7; }
+  .triage-table td:nth-child(8)::before { content: var(--label-8) ": "; font-weight: 500; opacity: 0.7; }
+}
