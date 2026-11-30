@@ -44,6 +44,9 @@ export default function CounterfactualSimulatorView({ patient }) {
         index: patient.index,
         overrides: payloadParams,
       });
+      if (!res.data || typeof res.data !== "object" || !res.data.simulated) {
+        throw new Error("Static host fallback");
+      }
       setSimResult(res.data);
     } catch {
       // Seamless client-side physiological sensitivity fallback when hosted on static CDN (Vercel/Netlify)
@@ -52,7 +55,7 @@ export default function CounterfactualSimulatorView({ patient }) {
       const phDelta = (baseInit.ph - payloadParams.ph) * 0.35;
       const gcsDelta = (baseInit.gcs_motor - payloadParams.gcs_motor) * 0.045;
       const crDelta = (payloadParams.creatinine - baseInit.creatinine) * 0.022;
-      const vasoDelta = (payloadParams.vasopressor ? 1 : 0 - (baseInit.vasopressor ? 1 : 0)) * 0.065;
+      const vasoDelta = ((payloadParams.vasopressor ? 1 : 0) - (baseInit.vasopressor ? 1 : 0)) * 0.065;
       const shift = lacDelta + phDelta + gcsDelta + crDelta + vasoDelta;
       const simRetain = Math.min(0.96, Math.max(0.008, patient.prob_retain + shift));
       const simXgb = Math.min(0.96, Math.max(0.008, patient.prob_xgboost + shift * 0.85));

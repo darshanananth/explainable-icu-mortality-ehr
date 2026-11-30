@@ -41,14 +41,24 @@ export default function App() {
     setLoading(true);
     setFetchError(null);
     try {
-      let ovData, patData;
+      let ovData = null;
+      let patData = null;
       try {
         const [ovRes, patRes] = await Promise.all([
-          axios.get("/api/overview"),
-          axios.get("/api/patients"),
+          axios.get("/api/overview", { headers: { Accept: "application/json" } }),
+          axios.get("/api/patients", { headers: { Accept: "application/json" } }),
         ]);
-        ovData = ovRes.data;
-        patData = patRes.data;
+        if (
+          ovRes.data &&
+          typeof ovRes.data === "object" &&
+          ovRes.data.cohort_stats &&
+          Array.isArray(patRes.data)
+        ) {
+          ovData = ovRes.data;
+          patData = patRes.data;
+        } else {
+          throw new Error("Static host rewrite detected; using bundled clinical JSON.");
+        }
       } catch {
         // Seamless static CDN fallback for Vercel / Netlify / GitHub Pages hosting
         const [ovStatic, patStatic] = await Promise.all([
@@ -57,6 +67,9 @@ export default function App() {
         ]);
         ovData = ovStatic.data;
         patData = patStatic.data;
+      }
+      if (!ovData || !ovData.cohort_stats || !Array.isArray(patData)) {
+        throw new Error("Telemetry payload malformed.");
       }
       const sortedPats = [...patData].sort((a, b) => b.prob_retain - a.prob_retain);
       setOverview(ovData);
