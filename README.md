@@ -1,6 +1,10 @@
 # 🩺 Explainable ICU Mortality & Clinical Risk Stratification from Longitudinal EHR
 
-**Official Dataset:** [PhysioNet MIMIC-IV Clinical Database Demo (v2.2)](https://physionet.org/content/mimic-iv-demo/2.2/) *(Real de-identified hospital & ICU records — zero synthetic/mock data)*
+[![Live Clinical CDSS Demo](https://img.shields.io/badge/Live_Clinical_CDSS_Demo-explainable--icu--mortality--ehr.vercel.app-2563eb?style=for-the-badge&logo=vercel)](https://explainable-icu-mortality-ehr.vercel.app)
+
+- **🌐 Live Interactive Clinical CDSS:** [https://explainable-icu-mortality-ehr.vercel.app](https://explainable-icu-mortality-ehr.vercel.app)
+- **📂 GitHub Repository:** [https://github.com/darshanananth/explainable-icu-mortality-ehr](https://github.com/darshanananth/explainable-icu-mortality-ehr)
+- **📊 Official Dataset:** [PhysioNet MIMIC-IV Clinical Database Demo (v2.2)](https://physionet.org/content/mimic-iv-demo/2.2/) *(Real de-identified hospital & ICU records — zero synthetic/mock data)*
 
 An end-to-end, leakage-audited clinical risk stratification and explainability pipeline predicting **in-hospital mortality** across longitudinal Electronic Health Records (EHR), paired with an interactive **Streamlit Clinical Decision Support System (CDSS)** and live counterfactual physiology simulator.
 
